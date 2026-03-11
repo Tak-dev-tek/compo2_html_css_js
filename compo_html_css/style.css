@@ -1,0 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+}
+
+body {
+  background-color: #0f1117;
+  color: #e8eaf0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul li {
+  list-style: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  background-color: #1a1d27;
+  border-bottom: 1px solid #2a2d3a;
+  padding: 28px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header_content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header_title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #e8eaf0;
+  letter-spacing: -0.5px;
+}
+
+.add_task {
+  padding: 48px 0 32px;
+}
+
+.add_task_content {
+  background-color: #1a1d27;
+  border: 1px solid #2a2d3a;
+  border-radius: 10px;
+  padding: 32px;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.form_group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form_group:nth-child(1) {
+  flex: 1 1 300px;
+}
+
+.form_group:nth-child(2) {
+  flex: 0 1 200px;
+}
+
+.form_group:nth-child(3) {
+  flex: 0 0 auto;
+}
+
+.form_input,
+.form_select {
+  background-color: #0f1117;
+  border: 1px solid #2a2d3a;
+  border-radius: 10px;
+  color: #e8eaf0;
+  padding: 13px 18px;
+  outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form_input::placeholder {
+  color: #7a7f96;
+}
+
+.form_input:focus,
+.form_select:focus {
+  border-color: #4CAF4F;
+  box-shadow: 0 0 0 3px rgba(76, 175, 79, 0.15);
+}
+
+.form_select option {
+  background-color: #1a1d27;
+  color: #e8eaf0;
+}
+
+.form_btn {
+  padding: 13px 32px;
+  background-color: #4CAF4F;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background-color .25s ease, transform .25s ease;
+  white-space: nowrap;
+}
+
+.form_btn::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: .25s ease;
+  z-index: 0;
+}
+
+.form_btn:hover {
+  background-color: #3d9140;
+  transform: translateY(-2px);
+}
+
+.form_btn:hover::before {
+  transform: translate(-50%, -50%) scale(2);
+  border-radius: 0;
+}
+
+.form_btn:active {
+  transform: translateY(0);
+}
+
+.task_list {
+  padding: 0 0 64px;
+}
+
+.task_list_content {
+  background-color: #1a1d27;
+  border: 1px solid #2a2d3a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.task_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task_table thead tr {
+  background-color: #0f1117;
+  border-bottom: 1px solid #2a2d3a;
+}
+
+.task_table thead th {
+  padding: 16px 20px;
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7a7f96;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.task_table tbody tr {
+  border-bottom: 1px solid #2a2d3a;
+  transition: background-color .25s ease;
+}
+
+.task_table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.task_table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.task_table tbody td {
+  padding: 18px 20px;
+  color: #e8eaf0;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.task_table tbody tr.done {
+  opacity: 0.4;
+}
+
+.task_table tbody tr.done td:first-child {
+  text-decoration: line-through;
+  color: #7a7f96;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+}
+
+.badge.haute {
+  color: #e05c5c;
+  background-color: rgba(224, 92, 92, 0.12);
+  border: 1px solid rgba(224, 92, 92, 0.3);
+}
+
+.badge.moyenne {
+  color: #e0a450;
+  background-color: rgba(224, 164, 80, 0.12);
+  border: 1px solid rgba(224, 164, 80, 0.3);
+}
+
+.badge.basse {
+  color: #4CAF4F;
+  background-color: rgba(76, 175, 79, 0.12);
+  border: 1px solid rgba(76, 175, 79, 0.3);
+}
+
+.task_date {
+  color: #7a7f96;
+  font-size: 13px;
+}
+
+.task_actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn_done,
+.btn_delete {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform .25s ease, background-color .25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn_done {
+  background-color: rgba(76, 175, 79, 0.15);
+  color: #4CAF4F;
+  border: 1px solid rgba(76, 175, 79, 0.3);
+}
+
+.btn_done:hover {
+  background-color: #4CAF4F;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn_delete {
+  background-color: rgba(224, 92, 92, 0.12);
+  color: #e05c5c;
+  border: 1px solid rgba(224, 92, 92, 0.3);
+}
+
+.btn_delete:hover {
+  background-color: #e05c5c;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn_done:active,
+.btn_delete:active {
+  transform: translateY(0);
+}
+
+.empty_row td {
+  text-align: center;
+  color: #7a7f96;
+  padding: 48px 20px;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .header_title {
+    font-size: 22px;
+  }
+
+  .add_task {
+    padding: 32px 0 24px;
+  }
+
+  .add_task_content {
+    padding: 24px 20px;
+  }
+
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form_group:nth-child(1),
+  .form_group:nth-child(2),
+  .form_group:nth-child(3) {
+    flex: 1 1 100%;
+  }
+
+  .form_btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .task_list_content {
+    overflow-x: auto;
+  }
+
+  .task_table {
+    min-width: 580px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header_title {
+    font-size: 18px;
+  }
+
+  .add_task_content {
+    padding: 18px 14px;
+  }
+
+  .task_table thead th,
+  .task_table tbody td {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .btn_done,
+  .btn_delete {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+
+
+
+
+div {
+  margin: 0.5em 0;
+  padding: 2em;
+}
+
+#target,
+#source {
+  border: 1px solid rgb(127, 116, 116);
+  padding: 0.5rem;
+}
+
+.dragging {
+  background-color: rgb(173, 164, 166);
+}
+
+
+
+
+
+table{
+    border-spacing : 1;
+    border-collapse: collapse;
+    background: rgb(129, 120, 120);
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+table * {
+    position: relative 
+}
+table td , table th {
+    padding-left: 8px;
+}
+table tbody tr {
+    height: 48px; 
+    border-bottom: 1px solid #E3F1D5;
+}
+table tbody tr:last-child {
+    border: 0;
+}
+table td, table th {
+    text-align: left;
+}
+table td.l, table th.l {
+    text-align: right;
+}
+table td.c, table th.c {
+    text-align: center;
+}
+
+@media screen and (max-width: 35.5em) {
+    table{
+        display: block;
+    }
+    table > * , table tr, table td, table th {
+        display: block;
+    }
+    table thead {
+        display: none;
+    }
+    table tbody tr  {
+        height: auto;
+        padding: 8px 0;
+    }
+    table tbody tr td{
+        padding-left: 45%;
+        margin-bottom: 12px;
+    }
+    table tbody tr td:last-child{
+        margin-bottom: 0;
+    }
+    table tbody tr td:before{
+        position: absolute;
+        font-weight: 700;
+        width: 40%;
+        left:10px;
+        top: 0;
+    }
+    table tbody tr td:nth-child(1):before{
+        content:"Code";
+    }
+    table tbody tr td:nth-child(2):before{
+        content: "Stock";
+    }
+     table tbody tr td:nth-child(3):before{
+        content: "Cap";
+    }
+     table tbody tr td:nth-child(4):before{
+        content: "Inch";
+    }
+     table tbody tr td:nth-child(5):before{
+        content: "box type";
+    }
+}
+
